@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering design portfolio of Shannon Parnham: SOLIDWORKS parts, assemblies, GD&amp;T drawings and FEA.">
+<title>Shannon Parnham Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: drawing-sheet feel. Narrow reading column, each project is a "sheet" with a title-block strip of specs. */
+:root{
+  --paper:#f5f7f8; --sheet:#ffffff; --ink:#1b2630; --muted:#5a6873; --rule:#d5dde2;
+  --accent:#d0571b; --accent-soft:#fbe9df; --steel:#2f5d7c; --ph:#eef2f4;
+  --pass:#2e7d4f; --fail:#b3361f;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11171c; --sheet:#182128; --ink:#e4eaee; --muted:#9aa8b2; --rule:#2c3943;
+  --accent:#f08a4b; --accent-soft:#3a2418; --steel:#8db8d6; --ph:#1f2a32;
+  --pass:#6cc28f; --fail:#f07a62; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#11171c; --sheet:#182128; --ink:#e4eaee; --muted:#9aa8b2; --rule:#2c3943;
+  --accent:#f08a4b; --accent-soft:#3a2418; --steel:#8db8d6; --ph:#1f2a32;
+  --pass:#6cc28f; --fail:#f07a62; color-scheme:dark }
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.draft{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:6px;padding:14px 18px;font-size:15px}
+.draft strong{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+.draft ul{margin:6px 0 0;padding-left:20px}
+header.intro{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header.intro h1{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.01em}
+header.intro .lede{font-size:19px;max-width:62ch;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 0}
+.chips li{font-family:var(--mono);font-size:12.5px;border:1px solid var(--rule);background:var(--sheet);padding:4px 10px;border-radius:3px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;border-top:1px solid var(--rule);padding-top:14px}
+nav.toc a{color:var(--steel);text-decoration:none;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;overflow:hidden;scroll-margin-top:20px}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding:22px 24px 0}
+.sheet-head h2{font-size:clamp(24px,4vw,30px);font-weight:700}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.tag.done{color:var(--steel)} .tag.wip{color:var(--accent)}
+.sheet-body{padding:16px 24px 24px;display:flex;flex-direction:column;gap:20px}
+.summary{font-size:18px;max-width:65ch}
+figure{margin:0}
+.ph{aspect-ratio:16/9;max-width:100%;background:var(--ph);border:1.5px dashed var(--rule);border-radius:3px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-family:var(--mono);font-size:13px}
+.ph.small{aspect-ratio:4/3}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.shot.dwg{aspect-ratio:1870/1210;object-fit:contain}
+figure a{display:block}
+.brief{border-left:3px solid var(--steel);background:var(--ph);padding:12px 16px;border-radius:0 3px 3px 0;max-width:72ch}
+.brief p{font-size:15.5px;color:var(--ink)}
+.brief-label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.cols>div{min-width:0}
+h3{font-size:14px;font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+ul.points{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.tb{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--pass);font-weight:600} .fail{color:var(--fail);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.todo{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:3px}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.sheet-head,.sheet-body{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="intro">
+  <span class="eyebrow">Engineering design portfolio · 2026</span>
+  <h1>Shannon Parnham</h1>
+  <p class="lede">Engineering student at Austin Community College, transferring to Texas State University in Fall 2027 to pursue a degree in Civil Engineering. This portfolio demonstrates my experience modeling parts and assemblies in SOLIDWORKS, applying tolerances with GD&amp;T, and verifying designs through both hand calculations and finite element simulation to confirm real-world performance.</p>
+  <ul class="chips" aria-label="Skills">
+    <li>SOLIDWORKS parts &amp; assemblies</li>
+    <li>Weldments</li>
+    <li>Sheet metal &amp; forming tools</li>
+    <li>SOLIDWORKS Simulation (FEA)</li>
+    <li>GD&amp;T · ASME Y14.5</li>
+    <li>Tolerance stack-ups &amp; fits</li>
+    <li>Multi-sheet drawings &amp; BOMs</li>
+    <li>MIL-spec part selection</li>
+    <li>Wire routing &amp; harnesses</li>
+    <li>3D-printed enclosures</li>
+  </ul>
+  <p class="note"><a href="mailto:parnhamshannon@gmail.com">parnhamshannon@gmail.com</a> · <a href="https://www.linkedin.com/in/shannon-parnham/" target="_blank" rel="noopener">LinkedIn</a> · Austin, TX · <a href="Shannon-Parnham-Portfolio.pdf">PDF version</a></p>
+  <nav class="toc" aria-label="Projects">
+    <a href="#table">Board game table</a>
+    <a href="#weather">Weather cottage</a>
+    <a href="#beam">Beam FEA</a>
+    <a href="#waveguide">Waveguide assembly</a>
+    <a href="#toestop">Toe stop assembly</a>
+    <a href="#rfplate">RF load tray</a>
+  </nav>
+</header>
+
+<!-- 1. TABLE -->
+<section class="sheet" id="table">
+  <div class="sheet-head"><h2>Board Game Coffee Table</h2><span class="tag done">2 versions</span></div>
+  <div class="sheet-body">
+    <div class="brief">
+      <span class="brief-label">The assignment</span>
+      <p>"Design a metal coffee table to include weldment and stamped sheet metal features as the main components to your design. Be creative and have fun with the assignment." Start with a 3D sketch, fully constrain every sketch, and add weldment structural members, weld beads, gussets and end caps. No drawing required.</p>
+    </div>
+    <p class="summary">I love role-playing games, card games and Jenga, so I designed this table for game night, with a cup holder and a tray for each player's pieces. The steel version met the class brief, and I then built a second version on my own with a cedar top and a center inset for games like Jenga or Dungeons &amp; Dragons, along with a full drawing package for both.</p>
+    <figure><img class="shot" src="table-cedar.jpg" alt="Isometric render of the cedar-top board game table: a wood top with four cup holders, four drop-in cedar trays and a recessed square in the center, on a steel tube frame" width="1196" height="686"><figcaption>Version 2: cedar top with a recessed center for play</figcaption></figure>
+
+    <div class="cols">
+      <div>
+        <h3>Version 1: all steel (class)</h3>
+        <p>A welded AISI 1020 steel frame with an 11 ga sheet top, using my own forming tool to stamp the four cup holders (Ø3.5 in, 2.5 in deep, 3° draft). The first top was a 1 in plate that weighed about 610 lb by itself and couldn't be stamped, so I switched to sheet metal and thinned it, bringing the table from 423 lb down to a final 370 lb. Two cross tubes support the top between the tray cutouts instead of one bar running through them.</p>
+      </div>
+      <div>
+        <h3>Version 2: cedar top (my own)</h3>
+        <p>The steel version was far too heavy, and steel edges are more dangerous if bumped into. I also like the look of cedar, and its mass-to-look ratio was right for the design. The cedar version weighs 340 lb, 30 lb less than the steel one, and since I live in an apartment, I made the top removable so the table can come apart for a move. With the 69 lb top off, the heaviest piece drops to about 271 lb.</p>
+        <p>Wood can also be cut deeper than sheet metal can be stamped, which made the recessed center possible, and the cup holders became counterbores with a steep .25 × 76° chamfer that guides a cup in.</p>
+      </div>
+    </div>
+
+    <figure><img class="shot" src="table-render.jpg" alt="Isometric render of the steel version: dark steel top with rounded corners, four stamped cup holders and four cedar trays" width="1137" height="737" loading="lazy"><figcaption>Version 1: steel top with stamped cup holders</figcaption></figure>
+
+    <div>
+      <h3>Details that make it work</h3>
+      <ul class="points">
+        <li><strong>Wood movement.</strong> Cedar swells and shrinks with humidity, so instead of bolting the top down tight, I welded ten steel tabs with .22 in slots to the frame and fastened the top with #10 stainless wood screws, letting the wood move.</li>
+        <li><strong>Drop-in trays.</strong> The four cedar trays are generic on purpose so they can be customized for whatever game is out, and each one hangs from its lip in a 10.00 × 3.00 in cutout with .10 in of clearance. Additional inserts can be 3D printed or made in whatever material the owner prefers, so the table doesn't have to stay all cedar and can be tailored to each person.</li>
+        <li><strong>Welds sized to the part.</strong> 3/16 in fillets on the tube joints and 1/8 in on the gussets, matched to the thinner member at each joint.</li>
+      </ul>
+    </div>
+
+    <figure><img class="shot" src="table-cedar-exploded.jpg" alt="Exploded view of the cedar version: four trays above the cedar top, which sits above the steel frame with its welded mounting tabs" width="1012" height="767" loading="lazy"><figcaption>Exploded view showing the frame tabs the top screws into</figcaption></figure>
+
+    <div class="tb"><table>
+      <tr><th>Item</th><th>Version 1 (BGT-001)</th><th>Version 2 (BGT-002)</th></tr>
+      <tr><td>Top</td><td>11 ga (.120) steel, 63 × 44 in</td><td>1.5 in cedar, 68 × 44 in</td></tr>
+      <tr><td>Cup holders</td><td>Stamped, custom forming tool</td><td>Counterbored, .25 × 76° lead-in</td></tr>
+      <tr><td>Frame</td><td colspan="2">AISI 1020 steel: 4 × 3 × .25 rectangular tube, 2 × 2 × .25 square tube legs</td></tr>
+      <tr><td>Trays</td><td colspan="2">4 cedar drop-in trays with dividers</td></tr>
+      <tr><td>Height</td><td colspan="2" class="n">20.5 in</td></tr>
+      <tr><td>Weight</td><td class="n">370.1 lb</td><td class="n">340.1 lb (top alone 68.7 lb, removable)</td></tr>
+    </table></div>
+
+    <div>
+      <h3>Drawing packages</h3>
+      <p style="max-width:65ch;margin-bottom:12px">Neither drawing was required, but I made them to document both versions the way a shop would need them, with cut lists, section views and the tray fit.</p>
+      <div class="figs">
+        <figure><a href="bgt002-sheet-1.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="bgt002-sheet-1.jpg" alt="BGT-002 sheet 1: exploded and assembled views with BOM and notes" width="1870" height="1210" loading="lazy"></a><figcaption>BGT-002 sheet 1: exploded view, BOM</figcaption></figure>
+        <figure><a href="bgt002-sheet-3.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="bgt002-sheet-3.jpg" alt="BGT-002 sheet 3: cedar top with Sections A-A and D-D" width="1870" height="1210" loading="lazy"></a><figcaption>BGT-002 sheet 3: cedar top, sections</figcaption></figure>
+        <figure><a href="bgt002-sheet-4.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="bgt002-sheet-4.jpg" alt="BGT-002 sheet 4: frame with tab locations, Detail F and cut list" width="1870" height="1210" loading="lazy"></a><figcaption>BGT-002 sheet 4: frame, tabs, cut list</figcaption></figure>
+        <figure><a href="bgt002-sheet-5.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="bgt002-sheet-5.jpg" alt="BGT-002 sheet 5: cedar tray with Section C-C" width="1870" height="1210" loading="lazy"></a><figcaption>BGT-002 sheet 5: tray</figcaption></figure>
+        <figure><a href="bgt001-sheet-1.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="bgt001-sheet-1.jpg" alt="BGT-001 sheet 1: steel version exploded and assembled views with BOM" width="1870" height="1210" loading="lazy"></a><figcaption>BGT-001 sheet 1: steel version</figcaption></figure>
+        <figure><a href="bgt001-sheet-2.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="bgt001-sheet-2.jpg" alt="BGT-001 sheet 2: steel top views and weldment cut list" width="1870" height="1210" loading="lazy"></a><figcaption>BGT-001 sheet 2: views and cut list</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:8px">Select a sheet to open it full size.</p>
+    </div>
+
+    <p class="note"><strong>Where I'd take it next:</strong> keep cutting weight, size the center inset from the average dimensions of common game boards, and design an insert that fits that center square.</p>
+    <ul class="chips" aria-label="Skills used">
+      <li>Weldments</li><li>Sheet metal &amp; custom forming tools</li><li>Mixed-material design</li><li>Weight reduction</li><li>Design for disassembly</li><li>Cut lists &amp; BOMs</li><li>Section views</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEATHER STATION -->
+<section class="sheet" id="weather">
+  <div class="sheet-head"><h2>CozyCast Weather Cottage</h2><span class="tag done">Complete</span></div>
+  <div class="sheet-body">
+    <div class="brief">
+      <span class="brief-label">The final project</span>
+      <p>Create an original housing part and assembly of your own design for an ESP8266 weather station (OLED display, DHT11, BMP180 and BH1750 sensors). Use SOLIDWORKS wire routing to connect the parts to the breadboard, and assemble the purchased parts. Deliverables: the SOLIDWORKS model with an assembly drawing, a 500-word summary (reflection, checker input, design review of a classmate), and a 15-minute presentation.</p>
+    </div>
+    <p class="summary">For my final project, I designed a Wi-Fi weather station housed in a cozy, game-inspired cottage. I built the 3D-printed housing around an ESP8266, an OLED display and three sensors, routed every wire in SOLIDWORKS, and delivered a 5-sheet drawing package and a 15-minute product pitch.</p>
+    <figure><img class="shot" src="ws-cottage.jpg" alt="Isometric render of the CozyCast Weather Cottage: a small gabled house with an arched door, a window that holds the OLED display, a skylight in the roof and a chimney" width="974" height="808"><figcaption>"Weather, delivered in a cute little package."</figcaption></figure>
+    <div class="cols">
+      <div>
+        <h3>Every feature has a job</h3>
+        <ul class="points">
+          <li><strong>Front window:</strong> frames the OLED that shows current conditions.</li>
+          <li><strong>Skylight:</strong> the opening for the light sensor, with a frame that takes an optional clear acrylic panel.</li>
+          <li><strong>Side shutters:</strong> vent the temperature and humidity sensor.</li>
+          <li><strong>Firewood bin:</strong> hides the USB power cord so the look stays clean.</li>
+          <li><strong>Door and step:</strong> make it read as a home, not a gadget.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Specs</h3>
+        <div class="tb"><table>
+          <tr><th>Item</th><th>Value</th></tr>
+          <tr><td>Controller</td><td>ESP8266 (Wi-Fi)</td></tr>
+          <tr><td>Sensors</td><td>DHT11, BMP180, BH1750</td></tr>
+          <tr><td>Display</td><td>0.96 in SSD1306 OLED</td></tr>
+          <tr><td>Housing</td><td>Resin, 3D printed</td></tr>
+          <tr><td>Size</td><td class="n">about 4.5 × 2.9 × 3.9 in</td></tr>
+          <tr><td>Wiring</td><td class="n">5 harnesses, color-coded</td></tr>
+          <tr><td>Build cost</td><td class="n">about $40</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="figs">
+      <figure><img class="shot" src="ws-wiring-esp.jpg" alt="Isometric render of the breadboard inside the cottage with the ESP8266, DHT11 and BH1750 and color-coded jumper wires" width="840" height="764" loading="lazy"><figcaption>Electronics with the cottage hidden</figcaption></figure>
+      <figure><img class="shot" src="ws-cottage-back.jpg" alt="Isometric render of the cottage from the other side, showing the firewood bin, shuttered window and chimney" width="889" height="731" loading="lazy"><figcaption>Firewood bin hides the power cord</figcaption></figure>
+    </div>
+    <div>
+      <h3>Wiring</h3>
+      <p style="max-width:65ch;margin-bottom:12px">Three sensors share the same two I²C data lines (SDA on D2, SCL on D1), and the DHT11 uses its own data line on D4. I kept each part on its own harness and color-coded every wire so the build could ship as a ready-to-wire kit with fewer mistakes.</p>
+      <figure><img class="shot" src="ws-diagram.jpg" alt="Wiring diagram: ESP8266 3V3 and GND to the top power rails; D2 SDA and D1 SCL shared by the OLED, BMP180 and BH1750; D4 data to the DHT11" width="1400" height="761" loading="lazy"><figcaption>My wiring diagram (drawing sheet 5)</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Problems I solved</h3>
+        <ul class="points">
+          <li><strong>Flipped sockets.</strong> Most jumper sockets were mated upside down, which routed the wires under the breadboard, so I flipped them and raised the sensors .15 in for clearance.</li>
+          <li><strong>Missing pin.</strong> The class BMP180 model had no VIN pin, so I checked reference images of the real board and added one to match.</li>
+          <li><strong>Size mismatch.</strong> My first idea, a TV-shaped housing, couldn't fit the breadboard behind the small screen, so I switched to the cottage.</li>
+          <li><strong>File safety.</strong> A linked STEP file nearly went missing during backup, and I caught it with Find References before leaving the lab.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fastening</h3>
+        <ul class="points">
+          <li>OLED: 4 #2-56 screws into posts on the front wall</li>
+          <li>Light sensor: 2 #4-40 screws into roof posts, lined up with the skylight</li>
+          <li>Roof and DHT11: press-fit, so it opens without tools</li>
+          <li>Breadboard: adhesive backing on the floor</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3>Drawing package</h3>
+      <div class="figs">
+        <figure><a href="ws-sheet-1.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ws-sheet-1.jpg" alt="Drawing sheet 1: exploded views of the housing and electronics with balloons and a 17-item BOM" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 1: exploded views, 17-item BOM</figcaption></figure>
+        <figure><a href="ws-sheet-2.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ws-sheet-2.jpg" alt="Drawing sheet 2: top, front and side views with overall dimensions and notes" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 2: views and notes</figcaption></figure>
+        <figure><a href="ws-sheet-3.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ws-sheet-3.jpg" alt="Drawing sheet 3: Section A-A through the cottage with Details B and C of the screw posts" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 3: Section A-A, fastener details</figcaption></figure>
+        <figure><a href="ws-sheet-4.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ws-sheet-4.jpg" alt="Drawing sheet 4: breadboard top view and pinout table for every device" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 4: pinout table</figcaption></figure>
+        <figure><a href="ws-sheet-5.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ws-sheet-5.jpg" alt="Drawing sheet 5: wiring diagram" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 5: wiring diagram</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:8px">Select a sheet to open it full size.</p>
+    </div>
+    <p class="note"><strong>Review and pitch:</strong> a classmate checked my model and drawing, and before release I fully defined six under-defined sketches, added a BOM material column, and cleaned up notes and title blocks. I reviewed a classmate's design in return, then presented the cottage as a product pitch to students, gamers and cozy-décor fans, finishing within the 15-minute limit.</p>
+    <p class="note"><strong>Next:</strong> print the cottage on my resin printer, test each sensor with my kit, and add online forecasts with weather icons.</p>
+    <ul class="chips" aria-label="Skills used">
+      <li>Product design</li><li>Enclosure design for 3D printing</li><li>SOLIDWORKS Routing</li><li>Wire harnesses</li><li>I²C wiring</li><li>Pinout tables</li><li>Section &amp; detail views</li><li>Design review</li><li>Presenting</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. BEAM -->
+<section class="sheet" id="beam">
+  <div class="sheet-head"><h2>Steel Beam Stress Analysis</h2><span class="tag done">Complete</span></div>
+  <div class="sheet-body">
+    <div class="brief">
+      <span class="brief-label">The assignment</span>
+      <p>Do hand calculations for beam stress and deflection, then compute maximum stress, maximum deflection and factors of safety. Requirements: yield factor of safety 2.0 or greater, ultimate factor of safety 3.0 or greater, maximum deflection 20 mm. "Is the beam design a good design? Why? Remember a design is only good if ALL requirements are met." Then model the beam in SOLIDWORKS, run a simulation study and compare the results.</p>
+    </div>
+    <p class="summary">I checked whether a 25 ft W18x40 A36 steel beam can carry a 20,000 lbf center load with a yield safety factor of at least 2.0, an ultimate safety factor of at least 3.0, and no more than 20 mm of deflection. I compared hand calculations against SOLIDWORKS Simulation for two support conditions: simply supported (pin + roller), and fixed at one end with a roller at the other.</p>
+    <figure><img class="shot" src="fea-fr-stress.jpg" alt="Side view of the fixed + roller beam von Mises stress plot with three probes: 13,470 psi near the fixed end, 11,710 psi at mid-span and 403 psi near the roller" width="1240" height="443"><figcaption>Fixed + roller, von Mises stress with probes along the top of the beam</figcaption></figure>
+    <div class="tb"><table>
+      <tr><th>Supports</th><th>Method</th><th>Stress (psi)</th><th>FS yield ≥ 2.0</th><th>FS ultimate ≥ 3.0</th><th>Deflection ≤ 20 mm</th></tr>
+      <tr><td>Pin + roller</td><td>Hand calc</td><td class="n">22,286</td><td class="n fail">1.63</td><td class="n fail">2.60</td><td class="n pass">16.36 mm</td></tr>
+      <tr><td>Pin + roller</td><td>Hand calc + self-weight</td><td class="n">22,843</td><td class="n fail">1.59</td><td class="n fail">2.54</td><td class="n pass">16.87 mm</td></tr>
+      <tr><td>Pin + roller</td><td>SOLIDWORKS</td><td class="n">19,620</td><td class="n fail">1.85</td><td class="n fail">2.96</td><td class="n pass">14.87 mm</td></tr>
+      <tr><td>Fixed + roller</td><td>Hand calc</td><td class="n">16,714</td><td class="n pass">2.17</td><td class="n pass">3.47</td><td class="n pass">7.32 mm</td></tr>
+      <tr><td>Fixed + roller</td><td>Hand calc + self-weight</td><td class="n">17,272</td><td class="n pass">2.10</td><td class="n pass">3.36</td><td class="n pass">7.53 mm</td></tr>
+      <tr><td>Fixed + roller</td><td>SOLIDWORKS</td><td class="n">13,470*</td><td class="n pass">2.69</td><td class="n pass">4.31</td><td class="n pass">7.54 mm</td></tr>
+    </table></div>
+    <p class="note">Stress is at the point of highest bending: mid-span for pin + roller, the fixed end for fixed + roller. *SOLIDWORKS shows a false spike right at a fixed face, so I probed 12 in from the fixed end, and the hand calc at the wall is the governing number. The course method leaves the beam's own weight out of hand calcs, so I added a second hand calc with the 40 lb/ft self-weight to line up with the SOLIDWORKS runs, which include gravity.</p>
+    <div class="figs">
+      <figure><img class="shot" src="fea-fr-disp.jpg" alt="Fixed + roller displacement plot in inches, maximum 0.297 in near mid-span" width="1293" height="484" loading="lazy"><figcaption>Fixed + roller: 0.297 in (7.5 mm) max deflection</figcaption></figure>
+      <figure><img class="shot" src="fea-pr-disp.jpg" alt="Pin + roller displacement plot in millimeters, 14.84 mm at mid-span" width="1211" height="458" loading="lazy"><figcaption>Pin + roller: 14.8 mm max deflection</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>What I found</h3>
+        <ul class="points">
+          <li>With simple supports, both safety factors fall short even though deflection passes, so the beam as specified is not a good design.</li>
+          <li>Fixing one end cuts the peak stress by about 25% and the deflection in half. Both safety factors then pass, though the yield margin is thin (2.10 against a 2.0 minimum once self-weight is included).</li>
+          <li>With self-weight added to the hand calc, the fixed + roller deflection matches SOLIDWORKS within 0.001 in (0.296 vs 0.297 in).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How I checked the model</h3>
+        <ul class="points">
+          <li>The report's peak stresses (129,300 and 68,730 psi) were singularities at support corners, so I used the Probe tool on the top of the beam instead of trusting the legend maximum.</li>
+          <li>Confirmed the pin + roller reactions added to 21,003 lbf: the 20,000 lbf load plus the beam's 1,000 lb weight.</li>
+          <li>Ran each case with gravity on and deformation shown at true scale.</li>
+          <li>Beyond the brief: I submitted the pin + roller case, which the instructor approved, then went back on my own and ran the fixed + roller case to compare. I also redid the hand calcs with self-weight, since a real beam always carries its own weight.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="figs">
+      <figure><img class="shot" src="fea-pr-stress.jpg" alt="Pin + roller von Mises stress plot, isometric view, with a probe at mid-span" width="1163" height="682" loading="lazy"><figcaption>Pin + roller: von Mises stress, probe at mid-span</figcaption></figure>
+      <figure><img class="shot" src="fea-fr-setup.jpg" alt="Fixed + roller setup: the whole left end face fixed, a roller at the right end, and the load applied near mid-span" width="1024" height="692" loading="lazy"><figcaption>Fixed + roller setup</figcaption></figure>
+    </div>
+    <div>
+      <h3>My hand calculations</h3>
+      <div class="figs">
+        <figure><a href="fea-calc-1.jpg" target="_blank" rel="noopener"><img class="shot" src="fea-calc-1.jpg" alt="Handwritten beam calculations page 1: specs, reactions and moment" width="1000" height="1414" loading="lazy"></a><figcaption>Specs, reactions and moment</figcaption></figure>
+        <figure><a href="fea-calc-2.jpg" target="_blank" rel="noopener"><img class="shot" src="fea-calc-2.jpg" alt="Handwritten beam calculations page 2: stress, deflection, hand fs" width="1000" height="1414" loading="lazy"></a><figcaption>Stress, deflection, hand FS</figcaption></figure>
+        <figure><a href="fea-calc-3.jpg" target="_blank" rel="noopener"><img class="shot" src="fea-calc-3.jpg" alt="Handwritten beam calculations page 3: simulation fs and pin + roller analysis" width="1000" height="1414" loading="lazy"></a><figcaption>Simulation FS and pin + roller analysis</figcaption></figure>
+        <figure><a href="fea-calc-4.jpg" target="_blank" rel="noopener"><img class="shot" src="fea-calc-4.jpg" alt="Handwritten beam calculations page 4: fixed + roller reactions and stress" width="1000" height="1414" loading="lazy"></a><figcaption>Fixed + roller reactions and stress</figcaption></figure>
+        <figure><a href="fea-calc-5.jpg" target="_blank" rel="noopener"><img class="shot" src="fea-calc-5.jpg" alt="Handwritten beam calculations page 5: fixed + roller deflection, fs, redesign" width="1000" height="1414" loading="lazy"></a><figcaption>Fixed + roller deflection, FS, redesign</figcaption></figure>
+        <figure><a href="fea-calc-6.jpg" target="_blank" rel="noopener"><img class="shot" src="fea-calc-6.jpg" alt="Handwritten beam calculations page 6: comparison table and analysis" width="1000" height="1414" loading="lazy"></a><figcaption>Comparison table and analysis</figcaption></figure>
+      </div>
+    </div>
+    <ul class="chips" aria-label="Skills used">
+      <li>SOLIDWORKS Simulation</li><li>Beam bending hand calcs</li><li>Factor of safety</li><li>Boundary conditions</li><li>Result verification</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. WAVEGUIDE -->
+<section class="sheet" id="waveguide">
+  <div class="sheet-head"><h2>RF Waveguide Assembly</h2><span class="tag done">Complete</span></div>
+  <div class="sheet-body">
+    <div class="brief">
+      <span class="brief-label">The assignment</span>
+      <p>"Your waveguide assembly should contain one waveguide of your specific design, two flanges, and four dowel pins." Pick flange, dowel pin and waveguide sizes that go together per the MIL specifications, model the waveguide with a 3D sketch, and make an assembly drawing. "Be creative and have fun designing!"</p>
+    </div>
+    <p class="summary">I modeled a WR-42 copper waveguide with mounting flanges and alignment pins, choosing every part from military specifications, and documented the assembly in a 5-sheet drawing set with GD&amp;T and checked press fits.</p>
+    <div class="figs">
+      <figure><img class="shot" src="wg-render.jpg" alt="Render of the copper WR-42 waveguide: an S-shaped bent rectangular tube with a round flange and two alignment pins at each end" width="509" height="766"><figcaption>Finished assembly: swept waveguide, 2 flanges, 4 pins</figcaption></figure>
+      <figure><img class="shot" src="wg-flange.jpg" alt="Render of the M3922/67-004 flange: round copper flange with a rectangular waveguide opening, bolt holes and pin holes" width="957" height="687"><figcaption>Flange: bolt circle, pin holes and waveguide opening</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Key decisions</h3>
+        <ul class="points">
+          <li>Started the spec search from the flange chart, which names its matching waveguide, then confirmed the inside dimensions against the waveguide table.</li>
+          <li>Built the bent waveguide as a sweep along a 3D sketch path, with the profile in its own sketch pierced to the path.</li>
+          <li>Set a press fit for the pins in one flange and a slip fit in the other, then ran interference detection to confirm only the intended fits overlapped.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Parts</h3>
+        <div class="tb"><table>
+          <tr><th>Part</th><th>Spec</th></tr>
+          <tr><td>Waveguide</td><td class="n">M85/1-102 (WR-42)</td></tr>
+          <tr><td>Flange</td><td class="n">M3922/67-004</td></tr>
+          <tr><td>Pin</td><td class="n">MS16555-603</td></tr>
+          <tr><td>Pin fit</td><td class="n">Ø.0627 into Ø.0595</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div>
+      <h3>Drawing package (A13-20, 5 sheets)</h3>
+      <div class="figs">
+        <figure><a href="wg-sheet-1.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="wg-sheet-1.jpg" alt="A13-20 sheet 1: Assembly sheet with isometric and exploded views, balloons and a 3-item BOM" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 1: assembly, BOM, balloons</figcaption></figure>
+        <figure><a href="wg-sheet-2.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="wg-sheet-2.jpg" alt="A13-20 sheet 2: Assembled waveguide in front, side, top and iso views with parallelism and perpendicularity callouts" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 2: assembly views, flange GD&amp;T</figcaption></figure>
+        <figure><a href="wg-sheet-3.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="wg-sheet-3.jpg" alt="A13-20 sheet 3: Flange detail with bolt circle, countersunk pin holes and position tolerances to datums A, B and C" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 3: flange, GD&amp;T to datums A-B-C</figcaption></figure>
+        <figure><a href="wg-sheet-4.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="wg-sheet-4.jpg" alt="A13-20 sheet 4: Waveguide part with bend radii R1.000 and R1.500 and the .420 by .170 opening" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 4: waveguide bends and opening</figcaption></figure>
+        <figure><a href="wg-sheet-5.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="wg-sheet-5.jpg" alt="A13-20 sheet 5: Dowel pin with Ø.0627 diameter and an enlarged Detail C of the chamfered end" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 5: dowel pin, Detail C</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TOE STOP -->
+<section class="sheet" id="toestop">
+  <div class="sheet-head"><h2>Toe Stop Assembly</h2><span class="tag done">Complete</span></div>
+  <div class="sheet-body">
+    <div class="brief">
+      <span class="brief-label">The assignment</span>
+      <p>Start with your partner's Stop Base and Stop Cleat parts, build the toe stop assembly and a 4-sheet drawing: assembled and exploded views with BOM and balloons, three assembled views plus an iso with datums A-B-C and one feature of size, then a sheet for each part. Your partner checks the model and redlines a printed drawing, and you make the corrections before submitting.</p>
+    </div>
+    <p class="summary">A two-part assembly: a Stop Cleat flips onto a Stop Base, with a boss dropping into a hole and a tab sliding into a slot. I toleranced both parts with GD&amp;T so any in-tolerance pair always assembles, even at worst-case sizes, while keeping tolerances as loose (and cheap) as possible, then documented the assembly in a 4-sheet drawing package.</p>
+    <figure><img class="shot" src="ts-exploded.jpg" alt="Exploded isometric render of the toe stop: the Stop Cleat above, the Stop Base below with its countersunk hole and slot, joined by a dashed assembly line" width="1400" height="761"><figcaption>Exploded view: boss to hole, tab to slot</figcaption></figure>
+    <div class="cols">
+      <div>
+        <h3>My role</h3>
+        <ul class="points">
+          <li>Applied the GD&amp;T revision (Rev A) and tolerance calculations to both parts.</li>
+          <li>Built the assembly, fully defined with one concentric and two coincident mates.</li>
+          <li>Drafted the 4-sheet assembly drawing from parts my lab partner modeled, and we peer-checked each other's drawings.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Specs</h3>
+        <div class="tb"><table>
+          <tr><th>Item</th><th>Value</th></tr>
+          <tr><td>Material</td><td>AISI 1020 CR steel</td></tr>
+          <tr><td>Overall size</td><td class="n">6.00 × 4.00 × 2.00 in</td></tr>
+          <tr><td>Standard</td><td>ASME Y14.5M-1994</td></tr>
+          <tr><td>Position tol.</td><td class="n">Ø.005 at MMC</td></tr>
+          <tr><td>Parallelism</td><td class="n">.016 to datum B</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="figs">
+      <figure><img class="shot" src="ts-base.jpg" alt="Render of the Stop Base: rounded plate with a countersunk through hole and two prongs forming a slot" width="1400" height="792" loading="lazy"><figcaption>Stop Base: Ø1.50 hole, 2.05 in slot</figcaption></figure>
+      <figure><img class="shot" src="ts-cleat.jpg" alt="Render of the Stop Cleat: rounded plate with a chamfered round boss and a rectangular tab" width="1400" height="792" loading="lazy"><figcaption>Stop Cleat: Ø1.45 boss, 2.00 in tab</figcaption></figure>
+    </div>
+    <div>
+      <h3>Proving it always fits</h3>
+      <p style="max-width:65ch;margin-bottom:12px">Datums A-B-C sit on the faces each part seats and stops against, and they mirror between the parts so both share one reference frame once assembled. I sized each position tolerance with the fixed-fastener method, where hole MMC 1.48 minus boss MMC 1.47, split between the two parts, gives .005 in each, and the same math on the slot and tab also gives .005. The worst-case boundaries then meet exactly, so nothing in tolerance can interfere.</p>
+      <div class="tb"><table>
+        <tr><th>Feature</th><th>MMC</th><th>Position tol.</th><th>Worst-case boundary</th></tr>
+        <tr><td>Hole (internal)</td><td class="n">1.48 in</td><td class="n">.005 in</td><td class="n">1.48 − .005 = 1.475 in</td></tr>
+        <tr><td>Boss (external)</td><td class="n">1.47 in</td><td class="n">.005 in</td><td class="n">1.47 + .005 = 1.475 in</td></tr>
+        <tr><td>Slot (internal)</td><td class="n">2.03 in</td><td class="n">.005 in</td><td class="n">2.03 − .005 = 2.025 in</td></tr>
+        <tr><td>Tab (external)</td><td class="n">2.02 in</td><td class="n">.005 in</td><td class="n">2.02 + .005 = 2.025 in</td></tr>
+      </table></div>
+      <ul class="points" style="margin-top:12px">
+        <li><strong>Bonus tolerance:</strong> at its least material size (1.52 in), the hole's allowed position error grows from .005 to .045 in, nine times the base value, which makes the part cheaper to machine and inspect.</li>
+        <li><strong>Parallelism:</strong> a 2.00 ± .02 in location gives a .04 in zone, so I set parallelism to 40% of it, .016 in.</li>
+        <li><strong>Slot frame:</strong> no Ø symbol, because a slot's tolerance zone is a width between two planes, not a cylinder.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>My hand calculations</h3>
+      <div class="figs">
+        <figure><a href="ts-calc-1.jpg" target="_blank" rel="noopener"><img class="shot" src="ts-calc-1.jpg" alt="Handwritten calculations for the Stop Base: hole position tolerance and parallelism, with sketches of the tolerance zones" width="834" height="1178" loading="lazy"></a><figcaption>Stop Base</figcaption></figure>
+        <figure><a href="ts-calc-2.jpg" target="_blank" rel="noopener"><img class="shot" src="ts-calc-2.jpg" alt="Handwritten calculations for the Stop Cleat: boss position tolerance and parallelism" width="834" height="1178" loading="lazy"></a><figcaption>Stop Cleat</figcaption></figure>
+        <figure><a href="ts-calc-3.jpg" target="_blank" rel="noopener"><img class="shot" src="ts-calc-3.jpg" alt="Handwritten assembly calculations: slot and tab tolerance split and worst-case boundary check" width="834" height="1178" loading="lazy"></a><figcaption>Assembly: worst-case boundary check</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <h3>Drawing package</h3>
+      <div class="figs">
+        <figure><a href="ts-sheet-1.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ts-sheet-1.jpg" alt="Drawing sheet 1: assembled and exploded views with BOM, balloons and revision block" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 1: assembled and exploded views, BOM</figcaption></figure>
+        <figure><a href="ts-sheet-2.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ts-sheet-2.jpg" alt="Drawing sheet 2: assembled views with datums A, B, C and the slot position frame" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 2: assembly datums and slot control</figcaption></figure>
+        <figure><a href="ts-sheet-3.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ts-sheet-3.jpg" alt="Drawing sheet 3: Stop Base detail with position and parallelism frames" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 3: Stop Base</figcaption></figure>
+        <figure><a href="ts-sheet-4.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="ts-sheet-4.jpg" alt="Drawing sheet 4: Stop Cleat detail with position and parallelism frames" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 4: Stop Cleat</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:8px">Select a sheet to open it full size.</p>
+    </div>
+    <ul class="chips" aria-label="Skills used">
+      <li>Part &amp; assembly modeling</li><li>GD&amp;T: position, parallelism, MMC</li><li>Datum reference frames</li><li>Tolerance &amp; fit analysis</li><li>ASME Y14.5 drafting</li><li>Peer review</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. RF PLATE -->
+<section class="sheet" id="rfplate">
+  <div class="sheet-head"><h2>RF Load Tray: Part, Assembly &amp; Production Drawing</h2><span class="tag done">Complete</span></div>
+  <div class="sheet-body">
+    <div class="brief">
+      <span class="brief-label">The assignment</span>
+      <p>Design the RF plate from a reference print, then build the RF assembly: "All the other parts except the RF Plate are already made and you just need to add them to the assembly model. Do not change any file names." Submit the assembly and an assembly drawing.</p>
+    </div>
+    <p class="summary">I designed the base plate for an RF load tray, a carrier that holds a directional coupler and RF adapter for test equipment. Working from a supplied engineering print, I modeled the custom 6061-T6 aluminum plate, assembled it with vendor RF hardware, machined blocks, standoffs, a handle and McMaster-Carr fasteners, and produced a 3-sheet production drawing package.</p>
+    <figure><img class="shot" src="rf-assembly.jpg" alt="Isometric render of the RF load tray: an aluminum plate with a directional coupler and RF adapter mounted on blue capture blocks and green standoffs, with a yellow handle at one end" width="1400" height="763"><figcaption>Finished assembly</figcaption></figure>
+    <div class="cols">
+      <div>
+        <h3>What I built</h3>
+        <ul class="points">
+          <li><strong>Part:</strong> a fully constrained plate with tapped holes (6-32 UNC-2B), counterbored #6 clearance holes, 82° countersunk slots, obround adjustment slots, side-drilled handle holes, and chamfered and filleted edges.</li>
+          <li><strong>Assembly:</strong> every component mated in position, with fasteners and washer stacks matched to their holes.</li>
+          <li><strong>Drawing:</strong> an exploded view with bill of materials and balloons, assembled orthographic views, and a detail sheet for the plate with hole callouts, a section view and detail views, following ASME Y14.5.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Specs</h3>
+        <div class="tb"><table>
+          <tr><th>Item</th><th>Value</th></tr>
+          <tr><td>Plate material</td><td>6061-T6 aluminum</td></tr>
+          <tr><td>Plate size</td><td class="n">19.25 × 5.00 × .25 in</td></tr>
+          <tr><td>Finish</td><td>Yellow chem film, MIL-DTL-5541</td></tr>
+          <tr><td>Assembly</td><td class="n">15 part types, 34 parts</td></tr>
+          <tr><td>Drawing set</td><td class="n">3 sheets, B size</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <figure><img class="shot" src="rf-exploded.jpg" alt="Exploded isometric view of the RF load tray showing each part above or below the plate with dashed assembly lines" width="1400" height="763" loading="lazy"><figcaption>Exploded view</figcaption></figure>
+    <div>
+      <h3>Problems I solved</h3>
+      <ul class="points">
+        <li><strong>Tracked down a hidden layout error.</strong> Three rows of holes sat about .11 in off the print, which I traced to one wrong reference dimension that every other feature was built from, and fixing it brought all three rows back into place.</li>
+        <li><strong>Read the print the way a machinist would.</strong> The section view showed a 41° angle, which is the half-angle, so I recognized the countersink as a standard 82° included angle and modeled it that way.</li>
+        <li><strong>Explained a .001 in discrepancy.</strong> One drawing dimension read .157 where the print said .156, which I traced to the slot being 5/16 in (.3125) rather than .313, so half of it rounds differently. I corrected the model rather than overriding the number.</li>
+        <li><strong>Sorted out the fasteners from incomplete information.</strong> The parts list had typos in two McMaster part numbers, so I identified each screw by its thread diameter and pitch (#4-40 vs #6-32), matched each one to the right hole size, and confirmed my reading with the instructor.</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><img class="shot" src="rf-handle-fastener.jpg" alt="Close-up of the handle end of the plate, showing a socket head cap screw seated in a rectangular pocket next to the yellow handle" width="1052" height="692" loading="lazy"><figcaption>Handle screw in its pocket</figcaption></figure>
+      <figure><img class="shot" src="rf-bottom-fastener.jpg" alt="Close-up of a cap screw with split lock and flat washers seated in a countersunk slot over the lower plate" width="489" height="441" loading="lazy"><figcaption>Washer stack in a countersunk slot</figcaption></figure>
+    </div>
+    <div>
+      <h3>Drawing package</h3>
+      <div class="figs">
+        <figure><a href="rf-sheet-1.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="rf-sheet-1.jpg" alt="Drawing sheet 1: exploded view with balloons and a 15-line bill of materials" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 1: exploded view, BOM, balloons</figcaption></figure>
+        <figure><a href="rf-sheet-2.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="rf-sheet-2.jpg" alt="Drawing sheet 2: assembled orthographic views" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 2: assembled views</figcaption></figure>
+        <figure><a href="rf-sheet-3.jpg" target="_blank" rel="noopener"><img class="shot dwg" src="rf-sheet-3.jpg" alt="Drawing sheet 3: plate detail with hole callouts, Section A-A and Details B and C" width="1870" height="1210" loading="lazy"></a><figcaption>Sheet 3: plate detail, Section A-A, Details B and C</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:8px">Select a sheet to open it full size.</p>
+    </div>
+    <p class="note"><strong>Quality check:</strong> the plate passed a formal peer design check, and I addressed every item the checker flagged before release: missing dimensions, precision, notes and the finish callout.</p>
+    <ul class="chips" aria-label="Skills used">
+      <li>Part modeling</li><li>Hole Wizard</li><li>Assembly mates</li><li>Exploded views</li><li>BOMs &amp; balloons</li><li>Section &amp; detail views</li><li>ASME Y14.5</li><li>Vendor specs</li><li>Design review</li>
+    </ul>
+  </div>
+</section>
+
+<footer>All projects modeled in SOLIDWORKS for ENGR 1304 Engineering Design Graphics, Austin Community College, Fall 2026.</footer>
+</div>
+
+</body>
+</html>
